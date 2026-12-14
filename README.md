@@ -142,7 +142,7 @@ Antes de los campos de formato, el formulario muestra la instruccion del paso 10
 
 Si se dejan vacios, el contador conserva su estilo de siempre.
 
-**Importante:** en el Admin el orden es 10-A numeros, 10-B etiquetas, 10-C separadores y, al final, **Texto fijo junto al contador** (`counter_text`). Este ultimo muestra texto fijo (por ejemplo `Termina en:`) y no se actualiza: escribir `00` ahi solo imprime un `00` estatico antes del reloj. Las cifras de horas, minutos y segundos se formatean unicamente con **Formato de los numeros del contador** (`counter_numbers_format`).
+**Importante:** en el Admin el orden es 10-A numeros, 10-B etiquetas, 10-C separadores y, al final, **Texto fijo junto al contador** (`counter_text`). Este ultimo muestra texto fijo (por ejemplo `Termina en:`) y no se actualiza: escribir `00` ahi solo imprime un `00` estatico antes del reloj. Las cifras de horas, minutos y segundos se formatean unicamente con **Formato de los numeros del contador** (`counter_numbers_format`). Si el texto fijo contiene solo cifras o separadores (por ejemplo `00`), el frontend lo ignora.
 
 ### 6. Apariencia
 

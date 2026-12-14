@@ -162,7 +162,7 @@ class ActiveBannerProvider
                 'end_date' => $this->formatUtcDate($counterEndDate),
                 'text_color' => $counterTextColor,
                 'background_color' => $counterBackgroundColor,
-                'text' => $this->sanitizeInline($banner->getData('counter_text')),
+                'text' => $this->sanitizeCounterText($banner->getData('counter_text')),
                 'numbers_format' => $this->sanitizeInline($banner->getData('counter_numbers_format')),
                 'labels_format' => $this->sanitizeInline($banner->getData('counter_labels_format')),
                 'separator_format' => $this->sanitizeInline($banner->getData('counter_separator_format')),
@@ -266,6 +266,25 @@ class ActiveBannerProvider
     private function sanitizeInline($html)
     {
         return $this->richTextSanitizer->sanitize($html, RichTextSanitizer::MODE_INLINE);
+    }
+
+    /**
+     * Sanea el texto fijo junto al contador. Si solo contiene cifras o separadores (p. ej. un "00"
+     * que se escribio por error en este campo), se descarta: los numeros del reloj se formatean
+     * unicamente con "Formato de los numeros del contador".
+     *
+     * @param mixed $html
+     * @return string
+     */
+    private function sanitizeCounterText($html)
+    {
+        $clean = $this->sanitizeInline($html);
+        $text = html_entity_decode(strip_tags($clean), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        if ($clean !== '' && preg_match('/^[\d\s\x{00A0}:.,\-]*$/u', $text)) {
+            return '';
+        }
+
+        return $clean;
     }
 
     /**
