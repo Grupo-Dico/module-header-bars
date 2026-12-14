@@ -142,6 +142,8 @@ Antes de los campos de formato, el formulario muestra la instruccion del paso 10
 
 Si se dejan vacios, el contador conserva su estilo de siempre.
 
+**Importante:** en el Admin el orden es 10-A numeros, 10-B etiquetas, 10-C separadores y, al final, **Texto fijo junto al contador** (`counter_text`). Este ultimo muestra texto fijo (por ejemplo `Termina en:`) y no se actualiza: escribir `00` ahi solo imprime un `00` estatico antes del reloj. Las cifras de horas, minutos y segundos se formatean unicamente con **Formato de los numeros del contador** (`counter_numbers_format`).
+
 ### 6. Apariencia
 
 Los colores se administran con color pickers en admin y se normalizan antes de guardar. El frontend vuelve a sanearlos antes de enviarlos al JavaScript.
@@ -195,7 +197,7 @@ Reglas importantes:
 - Si una entrada guardada no es valida, se ignora al evaluar frontend para evitar ocultamientos globales accidentales.
 
 ## Textos con formato y emojis (DW-360)
-Los campos **Mensaje 1, 2 y 3 (Desktop/Mobile)**, **CTA 1, 2 y 3 (Desktop/Mobile)**, **Texto CTA general**, **Texto que acompana al contador** y los formatos de **numeros**, **etiquetas** y **separadores** del contador usan el editor de texto de Magento (sin Page Builder). Las URL siguen siendo texto simple.
+Los campos **Mensaje 1, 2 y 3 (Desktop/Mobile)**, **CTA 1, 2 y 3 (Desktop/Mobile)**, **Texto CTA general**, **Texto fijo junto al contador** y los formatos de **numeros**, **etiquetas** y **separadores** del contador usan el editor de texto de Magento (sin Page Builder). Las URL siguen siendo texto simple.
 
 - Opciones de formato: tipo de letra (fuentes del editor de Magento), tamano, negrita, cursiva, subrayado, color y alineacion, sobre todo el texto o una parte.
 - Emojis: permitidos en mensajes y CTA. Se guardan en `utf8mb4` (upgrade `1.0.11` convierte la tabla y la conexion del modulo usa `SET NAMES 'utf8mb4'`). Tambien se permiten en el texto del contador.
@@ -206,7 +208,7 @@ Los campos **Mensaje 1, 2 y 3 (Desktop/Mobile)**, **CTA 1, 2 y 3 (Desktop/Mobile
 - Tamano maximo de letra: 32px (valores mayores se reducen a 32px para no desbordar la barra).
 - Prioridad de color: el color aplicado en el editor gana sobre el color de **Apariencia** solo en el fragmento donde se aplico; el resto del texto usa el color de Apariencia.
 - Mensaje Mobile vacio: se usa el copy Desktop **con su formato**.
-- Contador: **Texto que acompana al contador** aparece antes de los numeros (solo si se captura). Los formatos de numeros, etiquetas y separadores funcionan como muestra: se escribe `00`, `HRS` o `:` con el formato deseado y se aplica a horas, minutos y segundos (o a las tres etiquetas y los dos separadores).
+- Contador: **Texto fijo junto al contador** aparece antes de los numeros (solo si se captura). Los formatos de numeros, etiquetas y separadores funcionan como muestra: se escribe `00`, `HRS` o `:` con el formato deseado y se aplica a horas, minutos y segundos (o a las tres etiquetas y los dos separadores).
 - La alineacion es visible cuando el texto ocupa mas de una linea o hay varios parrafos; la barra mantiene el mensaje centrado como grupo.
 
 ## Comportamiento en frontend

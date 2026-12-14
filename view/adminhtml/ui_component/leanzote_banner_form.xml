@@ -918,48 +918,13 @@
                 </item>
             </argument>
         </field>
-        <field name="counter_text" formElement="wysiwyg">
-            <argument name="data" xsi:type="array">
-                <item name="config" xsi:type="array">
-                    <item name="source" xsi:type="string">banner</item>
-                    <item name="class" xsi:type="string">LeanCommerce\LeanZote\Ui\Component\Form\Element\Wysiwyg</item>
-                    <item name="allowUtf8mb4" xsi:type="boolean">true</item>
-                    <item name="sortOrder" xsi:type="number">15</item>
-                    <item name="wysiwygConfigData" xsi:type="array">
-                        <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
-                        <item name="toggle_button" xsi:type="boolean">false</item>
-                        <item name="add_variables" xsi:type="boolean">false</item>
-                        <item name="add_widgets" xsi:type="boolean">false</item>
-                        <item name="add_images" xsi:type="boolean">false</item>
-                        <item name="add_directives" xsi:type="boolean">false</item>
-                        <item name="height" xsi:type="string">80px</item>
-                        <item name="allowUtf8mb4" xsi:type="boolean">true</item>
-                    </item>
-                </item>
-            </argument>
-            <settings>
-                <additionalClasses>
-                    <class name="admin__field-wide">true</class>
-                </additionalClasses>
-                <label translate="true">Texto que acompaña al contador</label>
-                <dataScope>counter_text</dataScope>
-                <notice translate="true">Opcional. Texto junto al contador (por ejemplo: Termina en:). Admite formato (tipo de letra, tamaño, estilo y color).</notice>
-            </settings>
-            <formElements>
-                <wysiwyg>
-                    <settings>
-                        <wysiwyg>true</wysiwyg>
-                    </settings>
-                </wysiwyg>
-            </formElements>
-        </field>
-        <container name="counter_format_help">
+        <container name="counter_numbers_help">
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
                     <item name="component" xsi:type="string">Magento_Ui/js/form/components/html</item>
-                    <item name="sortOrder" xsi:type="number">16</item>
+                    <item name="sortOrder" xsi:type="number">11</item>
                     <item name="additionalClasses" xsi:type="string">leanzote-form-help</item>
-                    <item name="content" xsi:type="string" translate="true"><![CDATA[<p><strong>Paso 10. Formato del contador.</strong> Usa los campos de muestra: en <strong>Formato de los números del contador</strong> escribe <strong>00</strong> y aplícale el formato; en <strong>Formato de las etiquetas del contador</strong> escribe <strong>HRS</strong>; en <strong>Formato de los separadores del contador</strong> escribe <strong>:</strong>. Déjalos vacíos para conservar el estilo de siempre.</p>]]></item>
+                    <item name="content" xsi:type="string" translate="true"><![CDATA[<p><strong>Paso 10-A. NÚMEROS del reloj.</strong> En el editor de abajo escribe <strong>00</strong> y aplícale el formato (tipo de letra, tamaño, estilo y color). Ese formato se aplica a las horas, minutos y segundos.</p>]]></item>
                 </item>
             </argument>
         </container>
@@ -969,7 +934,7 @@
                     <item name="source" xsi:type="string">banner</item>
                     <item name="class" xsi:type="string">LeanCommerce\LeanZote\Ui\Component\Form\Element\Wysiwyg</item>
                     <item name="allowUtf8mb4" xsi:type="boolean">true</item>
-                    <item name="sortOrder" xsi:type="number">17</item>
+                    <item name="sortOrder" xsi:type="number">12</item>
                     <item name="wysiwygConfigData" xsi:type="array">
                         <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
                         <item name="toggle_button" xsi:type="boolean">false</item>
@@ -988,7 +953,7 @@
                 </additionalClasses>
                 <label translate="true">Formato de los números del contador (escribe 00)</label>
                 <dataScope>counter_numbers_format</dataScope>
-                <notice translate="true">Paso 10: escribe 00 y aplícale el formato (tipo de letra, tamaño, estilo y color). Se usa en horas, minutos y segundos. Déjalo vacío para conservar el estilo de siempre.</notice>
+                <notice translate="true">Escribe 00 y aplícale el formato (tipo de letra, tamaño, estilo y color). Se usa en horas, minutos y segundos. Déjalo vacío para conservar el estilo de siempre.</notice>
             </settings>
             <formElements>
                 <wysiwyg>
@@ -998,11 +963,21 @@
                 </wysiwyg>
             </formElements>
         </field>
+        <container name="counter_labels_help">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/components/html</item>
+                    <item name="sortOrder" xsi:type="number">13</item>
+                    <item name="additionalClasses" xsi:type="string">leanzote-form-help</item>
+                    <item name="content" xsi:type="string" translate="true"><![CDATA[<p><strong>Paso 10-B. ETIQUETAS del reloj.</strong> En el editor de abajo escribe <strong>HRS</strong> y aplícale el formato. Se aplica a HRS, MIN y SEGS.</p>]]></item>
+                </item>
+            </argument>
+        </container>
         <field name="counter_labels_format" formElement="wysiwyg">
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
                     <item name="source" xsi:type="string">banner</item>
-                    <item name="sortOrder" xsi:type="number">18</item>
+                    <item name="sortOrder" xsi:type="number">14</item>
                     <item name="class" xsi:type="string">LeanCommerce\LeanZote\Ui\Component\Form\Element\Wysiwyg</item>
                     <item name="allowUtf8mb4" xsi:type="boolean">true</item>
                     <item name="wysiwygConfigData" xsi:type="array">
@@ -1033,11 +1008,21 @@
                 </wysiwyg>
             </formElements>
         </field>
+        <container name="counter_separator_help">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/components/html</item>
+                    <item name="sortOrder" xsi:type="number">15</item>
+                    <item name="additionalClasses" xsi:type="string">leanzote-form-help</item>
+                    <item name="content" xsi:type="string" translate="true"><![CDATA[<p><strong>Paso 10-C. SEPARADORES del reloj.</strong> En el editor de abajo escribe <strong>:</strong> y aplícale el formato.</p>]]></item>
+                </item>
+            </argument>
+        </container>
         <field name="counter_separator_format" formElement="wysiwyg">
             <argument name="data" xsi:type="array">
                 <item name="config" xsi:type="array">
                     <item name="source" xsi:type="string">banner</item>
-                    <item name="sortOrder" xsi:type="number">19</item>
+                    <item name="sortOrder" xsi:type="number">16</item>
                     <item name="class" xsi:type="string">LeanCommerce\LeanZote\Ui\Component\Form\Element\Wysiwyg</item>
                     <item name="allowUtf8mb4" xsi:type="boolean">true</item>
                     <item name="wysiwygConfigData" xsi:type="array">
@@ -1059,6 +1044,51 @@
                 <label translate="true">Formato de los separadores del contador (escribe :)</label>
                 <dataScope>counter_separator_format</dataScope>
                 <notice translate="true">Paso 10: escribe : y aplícale el formato (tamaño, estilo y color). Se usa entre horas, minutos y segundos. Déjalo vacío para conservar el estilo de siempre.</notice>
+            </settings>
+            <formElements>
+                <wysiwyg>
+                    <settings>
+                        <wysiwyg>true</wysiwyg>
+                    </settings>
+                </wysiwyg>
+            </formElements>
+        </field>
+        <container name="counter_text_help">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="component" xsi:type="string">Magento_Ui/js/form/components/html</item>
+                    <item name="sortOrder" xsi:type="number">17</item>
+                    <item name="additionalClasses" xsi:type="string">leanzote-form-help</item>
+                    <item name="content" xsi:type="string" translate="true"><![CDATA[<p><strong>Texto fijo junto al contador (opcional).</strong> Solo para palabras como «Termina en:». <strong>No escribas 00 aquí</strong>: este texto no cambia con el tiempo y no da formato a los números del reloj.</p>]]></item>
+                </item>
+            </argument>
+        </container>
+        <field name="counter_text" formElement="wysiwyg">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">banner</item>
+                    <item name="class" xsi:type="string">LeanCommerce\LeanZote\Ui\Component\Form\Element\Wysiwyg</item>
+                    <item name="allowUtf8mb4" xsi:type="boolean">true</item>
+                    <item name="sortOrder" xsi:type="number">18</item>
+                    <item name="wysiwygConfigData" xsi:type="array">
+                        <item name="is_pagebuilder_enabled" xsi:type="boolean">false</item>
+                        <item name="toggle_button" xsi:type="boolean">false</item>
+                        <item name="add_variables" xsi:type="boolean">false</item>
+                        <item name="add_widgets" xsi:type="boolean">false</item>
+                        <item name="add_images" xsi:type="boolean">false</item>
+                        <item name="add_directives" xsi:type="boolean">false</item>
+                        <item name="height" xsi:type="string">80px</item>
+                        <item name="allowUtf8mb4" xsi:type="boolean">true</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <additionalClasses>
+                    <class name="admin__field-wide">true</class>
+                </additionalClasses>
+                <label translate="true">Texto fijo junto al contador (opcional, no es el reloj)</label>
+                <dataScope>counter_text</dataScope>
+                <notice translate="true">Opcional. Solo para palabras fijas que se muestran antes del contador (por ejemplo: Termina en:). Este texto no se actualiza: no escribas aquí 00. Los números de horas, minutos y segundos se formatean en «Formato de los números del contador».</notice>
             </settings>
             <formElements>
                 <wysiwyg>
